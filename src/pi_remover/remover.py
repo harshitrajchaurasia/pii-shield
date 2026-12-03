@@ -1507,6 +1507,17 @@ class PIRemover:
             # More common words
             'group', 'proper', 'listed', 'hostname', 'account', 'domain',
             'respective', 'concerned', 'required', 'necessary', 'available',
+            # Everyday "by ___" phrases from client calls ("by hand", "by check", "by noon", "by zip code"). Only words
+            # that are almost never names: an excluded word is also stripped from the end of a name ("by Jude Law"
+            # would keep "Law"), so surnames like law, cash, chance, way stay out. 'hand' is the one trade-off.
+            'hand', 'far', 'noon', 'tonight', 'midnight', 'lunch', 'weekend', 'hour', 'default', 'accident', 'design',
+            'check', 'card', 'credit', 'wire', 'invoice', 'deposit', 'direct', 'car', 'bus', 'air', 'ground', 'volume',
+            'region', 'quarter', 'year', 'percent', 'zip', 'zipcode', 'county', 'area', 'hundred', 'thousand', 'ten',
+            'contrast', 'comparison', 'contract', 'habit',
+            # Determiners: "by this Friday", "from that partner", "from a partner site", "by each office". Not 'an': it's a
+            # given name and surname (An Nguyen), and leaving it unmasked is the worse mistake.
+            'this', 'that', 'these', 'those', 'a', 'another', 'each', 'every', 'which', 'what', 'whose', 'whom',
+            'some', 'any', 'other', 'both', 'such',
         }
 
         contextual_patterns = [
