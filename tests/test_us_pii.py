@@ -43,6 +43,8 @@ CASES = [
     ("Approved by Dr Alan Reyes on Monday.", ["Alan", "Reyes"], ["Approved by", "on Monday."]),
     ("June Carter called about the renewal.", ["June", "Carter"], ["called about the renewal."]),
     ("Card 4532-0151-2345-6789, call (972) 555-0186.", ["4532", "972", "0186"], ["[CARD]", "[PHONE_US]"]),
+    ("The credit is approved by Marcus Lee by noon.", ["Marcus", "Lee"], ["The credit is approved by", "by noon."]),
+    ("Signed by Jude Law yesterday.", ["Jude", "Law"], ["Signed by"]),
 ]
 
 # Text with no PII must come back unchanged.
@@ -56,6 +58,9 @@ CLEAN = [
     "We file jointly in California and spend summers in Colorado.",
     "I could take maybe 30% more volume from December.",
     "Send the quote by Friday and start the campaign in March.",
+    "Right now I'm matching spreadsheets by hand every month.",
+    "They pay by check or wire, and by credit card by noon on Fridays.",
+    "Can you break the returns down by zip code and by county, by quarter?",
 ]
 
 
