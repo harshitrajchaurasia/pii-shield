@@ -125,6 +125,9 @@
         }
 
         .portfolio-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4em;
             font-size: 0.875rem;
             font-weight: 500;
             color: var(--text-secondary);
@@ -133,12 +136,12 @@
         }
 
         .portfolio-link:hover { color: var(--primary); }
-        .portfolio-link .pl-short { display: none; }
+        .portfolio-link svg { width: 1.05em; height: 1.05em; flex: none; }
 
-        /* phones: short link, and the banner below already says nothing is stored */
+        /* phones: the two links shrink to their icons, and the banner below already says nothing is stored */
         @media (max-width: 480px) {
-            .portfolio-link .pl-long, .header-right .privacy-badge { display: none; }
-            .portfolio-link .pl-short { display: inline; }
+            .portfolio-link .pl-text, .header-right .privacy-badge { display: none; }
+            .portfolio-link svg { width: 1.3rem; height: 1.3rem; }
         }
 
         .header-badge {
