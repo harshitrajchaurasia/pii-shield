@@ -124,6 +124,23 @@
             gap: 1rem;
         }
 
+        .portfolio-link {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .portfolio-link:hover { color: var(--primary); }
+        .portfolio-link .pl-short { display: none; }
+
+        /* phones: short link, and the banner below already says nothing is stored */
+        @media (max-width: 480px) {
+            .portfolio-link .pl-long, .header-right .privacy-badge { display: none; }
+            .portfolio-link .pl-short { display: inline; }
+        }
+
         .header-badge {
             display: flex;
             align-items: center;
