@@ -705,6 +705,25 @@ class TestCredentialRedaction:
         result = remover.redact("access_token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9")
         assert "[API_KEY]" in result
 
+    def test_api_key_in_a_sentence(self, remover):
+        result = remover.redact("My api key is sk-live-0000fake0000fake0000, keep it safe.")
+        assert "0000fake" not in result and "[API_KEY]" in result
+
+    def test_bearer_jwt_is_masked_whole(self, remover):
+        jwt = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dBjftJeZ4CVPmB92K27uhbUJU1p1r_wW1gFWFOEjXk"
+        result = remover.redact("Authorization: Bearer " + jwt)
+        assert not any(part in result for part in jwt.split(".")), result
+
+    def test_keys_known_by_their_prefix(self, remover):
+        for key in ["ghp_000000000000000000000000000000fakefake", "AKIAIOSFODNN7EXAMPLE",
+                    "sk_test_0000000000000000fake", "xoxb-000000000000-fakefakefake"]:
+            result = remover.redact("use " + key + " for the deploy")
+            assert key not in result and "[API_KEY]" in result, result
+
+    def test_ordinary_words_are_not_keys(self, remover):
+        for text in ["The token count is 42.", "Ask for the skeleton key at reception.", "api key rotation is due"]:
+            assert "[API_KEY]" not in remover.redact(text), text
+
 
 class TestGeneralPublicPIIScenario:
     """End-to-end test for the general public use case."""
