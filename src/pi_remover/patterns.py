@@ -520,8 +520,18 @@ class PIPatterns:
         r'(?i)(?:vpn|remote)[\s._-]*(?:password|pwd|pass|user|username)[\s:_-]*(\S+)'
     )
     # API Key patterns
+    # "my api key is ..." works too, and a dotted token (a JWT) is taken whole,
+    # so no part of it is left behind
     API_KEY = re.compile(
-        r'(?i)(?:api[_\s-]?key|access[_\s-]?token|bearer)[\s:_=-]*([A-Za-z0-9_\-]{20,})'
+        r'(?i)(?:api[_\s-]?key|access[_\s-]?token|bearer)(?:\s+(?:is|was))?[\s:_=-]*'
+        r'([A-Za-z0-9_\-]{20,}(?:\.[A-Za-z0-9_\-]+)*)'
+    )
+    # Keys whose prefix gives them away, so they are masked even without a label:
+    # GitHub, AWS access key, Stripe, OpenAI/Anthropic-style sk-, Slack, Google
+    KNOWN_KEY = re.compile(
+        r'\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{22,}|AKIA[0-9A-Z]{16}'
+        r'|[sr]k_(?:live|test)_[A-Za-z0-9]{16,}|sk-[A-Za-z0-9_-]{20,}'
+        r'|xox[abprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{35})\b'
     )
     # SSH Private Key header
     SSH_KEY = re.compile(

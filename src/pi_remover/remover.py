@@ -898,6 +898,7 @@ class PIRemover:
         # API keys and access tokens
         for match in self.patterns.API_KEY.finditer(text):
             positions.append(self._hit(match, self._get_token("API_KEY")))
+        positions.extend(self._find_pattern_matches(text, self.patterns.KNOWN_KEY, "API_KEY"))
         # SSH private key headers
         positions.extend(self._find_pattern_matches(text, self.patterns.SSH_KEY, "SSH_KEY"))
         # Domain ID
